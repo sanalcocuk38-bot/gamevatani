@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profili Düzenle - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Managed by main.js -->
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container-custom py-12">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl font-bold mb-8">Profili Düzenle</h1>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Left: Avatar & Quick Stats -->
+                <div class="space-y-6">
+                    <div class="bg-background-card rounded-2xl border border-white/5 p-6 text-center">
+                        <div class="relative w-32 h-32 mx-auto mb-4 group">
+                            <img id="profile-preview" src="https://ui-avatars.com/api/?name=Kullanici&background=random"
+                                class="w-full h-full rounded-full object-cover border-4 border-primary/20" alt="Avatar">
+                            <label for="avatar-upload"
+                                class="absolute inset-0 flex items-center justify-center bg-black/50 rounded-full opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity">
+                                <span class="material-icons text-white">photo_camera</span>
+                            </label>
+                            <input type="file" id="avatar-upload" class="hidden" accept="image/*">
+                        </div>
+                        <h3 id="display-name" class="font-bold text-xl mb-1">Kullanıcı Adı</h3>
+                        <p id="display-email" class="text-sm text-gray-500 mb-4">ornek@email.com</p>
+                        <div class="flex justify-center gap-2">
+                            <span class="bg-primary/10 text-primary text-[10px] font-bold px-2 py-1 rounded">ONAYLI
+                                HESAP</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-background-card rounded-2xl border border-white/5 p-4">
+                        <h4 class="text-xs font-bold text-gray-500 uppercase mb-4 tracking-wider">Hesap Özeti</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Aktif İlanlar</span>
+                                <span class="font-bold">3</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Tamamlanan Satışlar</span>
+                                <span class="font-bold">12</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span class="text-gray-400">Üyelik Tarihi</span>
+                                <span class="font-bold">Ocak 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Form -->
+                <div class="md:col-span-2 space-y-6">
+                    <div class="bg-background-card rounded-2xl border border-white/5 p-8">
+                        <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                            <span class="material-icons text-primary">person</span>
+                            Kişisel Bilgiler
+                        </h3>
+
+                        <form id="profile-form" class="space-y-6">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Ad Soyad</label>
+                                    <input type="text" id="profile-name" value="Mustafa Arslan"
+                                        class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Kullanıcı Adı</label>
+                                    <input type="text" id="profile-username" value="mustafa"
+                                        class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">E-Posta Adresi</label>
+                                <input type="email" id="profile-email" value="admin@gamevatani.com"
+                                    class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-medium text-gray-400 mb-2">Telefon Numarası</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-3.5 text-gray-500 text-sm">+90</span>
+                                    <input type="tel" id="profile-phone" placeholder="555 555 55 55"
+                                        class="w-full bg-background-dark border border-white/10 rounded-xl pl-12 pr-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                </div>
+                                <p class="text-[10px] text-gray-500 mt-2 italic">Telefon numaranız şifre kurtarma ve
+                                    güvenlik için kullanılacaktır.</p>
+                            </div>
+
+                            <hr class="border-white/5 my-8">
+
+                            <h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+                                <span class="material-icons text-primary">lock</span>
+                                Şifre Değiştir
+                            </h3>
+
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-gray-400 mb-2">Mevcut Şifre</label>
+                                    <input type="password" id="current-password" placeholder="••••••••"
+                                        class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                </div>
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-400 mb-2">Yeni Şifre</label>
+                                        <input type="password" id="new-password" placeholder="••••••••"
+                                            class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-medium text-gray-400 mb-2">Yeni Şifre
+                                            (Tekrar)</label>
+                                        <input type="password" id="new-password-confirm" placeholder="••••••••"
+                                            class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <button type="submit"
+                                    class="w-full sm:w-auto bg-primary hover:bg-primary-hover text-black font-bold px-8 py-4 rounded-xl transition-all transform hover:scale-105 shadow-xl shadow-primary/20">
+                                    Değişiklikleri Kaydet
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-background-card pt-16 pb-8 border-t border-white/5">
+        <!-- Minimal Footer for Profile -->
+        <div class="container-custom text-center text-gray-500 text-sm">
+            <p>© 2026 GameVatani.com Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { onAuthStateChanged, updateProfile, updatePassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Load profile data from Firebase
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) return;
+
+            // Fill form with Firebase Auth data
+            const nameInp = document.getElementById('profile-name');
+            const usernameInp = document.getElementById('profile-username');
+            const emailInp = document.getElementById('profile-email');
+            const phoneInp = document.getElementById('profile-phone');
+            const preview = document.getElementById('profile-preview');
+            const displayName = document.getElementById('display-name');
+            const displayEmail = document.getElementById('display-email');
+
+            // Get Firestore data
+            const userDocRef = doc(db, "users", user.uid);
+            const userDoc = await getDoc(userDocRef);
+            const firestoreData = userDoc.exists() ? userDoc.data() : {};
+
+            if (nameInp) nameInp.value = firestoreData.name || user.displayName || '';
+            if (usernameInp) usernameInp.value = firestoreData.username || '';
+            if (emailInp) emailInp.value = user.email || '';
+            if (phoneInp) phoneInp.value = firestoreData.phone || '';
+            if (preview) preview.src = firestoreData.avatar || user.photoURL || `https://ui-avatars.com/api/?name=${user.displayName || 'User'}&background=random`;
+            if (displayName) displayName.textContent = firestoreData.username || user.displayName || 'Kullanıcı';
+            if (displayEmail) displayEmail.textContent = user.email;
+        });
+
+        // Form Submit - Save to Firebase
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('profile-form');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.textContent;
+
+                    btn.textContent = 'Kaydediliyor...';
+                    btn.disabled = true;
+
+                    const newName = document.getElementById('profile-name').value;
+                    const newUsername = document.getElementById('profile-username').value;
+                    const newPhone = document.getElementById('profile-phone').value;
+                    const currentAvatar = document.getElementById('profile-preview').src;
+
+                    // Password fields
+                    const curPass = document.getElementById('current-password').value;
+                    const newPass = document.getElementById('new-password').value;
+                    const confirmPass = document.getElementById('new-password-confirm').value;
+
+                    try {
+                        const user = auth.currentUser;
+                        if (!user) throw new Error('Oturum açık değil.');
+
+                        // 1. Password Update (if new password entered)
+                        if (newPass) {
+                            if (newPass !== confirmPass) throw new Error('Yeni şifreler eşleşmiyor.');
+                            if (!curPass) throw new Error('Şifre değiştirmek için mevcut şifrenizi girmelisiniz.');
+
+                            try {
+                                await updatePassword(user, newPass);
+                            } catch (err) {
+                                if (err.code === 'auth/requires-recent-login') {
+                                    // Try re-auth with current password if it fails due to session age
+                                    await signInWithEmailAndPassword(auth, user.email, curPass);
+                                    await updatePassword(user, newPass);
+                                } else {
+                                    throw err;
+                                }
+                            }
+                        }
+
+                        // 2. Update Firebase Auth profile (displayName only to avoid length errors)
+                        await updateProfile(user, {
+                            displayName: newUsername
+                        });
+
+                        // 3. Update Firestore user document (Full details including large avatar base64)
+                        await setDoc(doc(db, "users", user.uid), {
+                            username: newUsername,
+                            name: newName,
+                            phone: newPhone,
+                            avatar: currentAvatar, // Stored in Firestore (no length limit like Auth)
+                            email: user.email,
+                            updatedAt: new Date().toISOString()
+                        }, { merge: true });
+
+                        // Update navbar/UI components
+                        if (window.updateUI) {
+                            window.updateUI({
+                                uid: user.uid,
+                                email: user.email,
+                                username: newUsername,
+                                avatar: currentAvatar
+                            });
+                        }
+
+                        alert('Profil bilgileriniz başarıyla güncellendi!');
+
+                        // Clear password fields on success
+                        document.getElementById('current-password').value = '';
+                        document.getElementById('new-password').value = '';
+                        document.getElementById('new-password-confirm').value = '';
+                    } catch (error) {
+                        console.error("Profile save error:", error);
+                        alert('Hata: ' + error.message);
+                    } finally {
+                        btn.textContent = originalText;
+                        btn.disabled = false;
+                    }
+                });
+            }
+
+            // Avatar upload preview
+            const upload = document.getElementById('avatar-upload');
+            if (upload) {
+                upload.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (re) => {
+                            document.getElementById('profile-preview').src = re.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

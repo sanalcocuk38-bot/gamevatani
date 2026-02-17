@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Pin Satın Al - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="text-white hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <a href="giris.html"
+                    class="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors border border-white/10">Giriş
+                    Yap</a>
+                <a href="giris.html?tab=register"
+                    class="bg-primary hover:bg-primary-hover text-black px-5 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/20">Kayıt
+                    Ol</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white ml-2"><span
+                    class="material-icons">menu</span></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-400 hover:text-primary">Ana Sayfa</a>
+        <a href="oyunlar.html" class="block text-gray-400 hover:text-primary">Oyunlar</a>
+        <a href="ilan-pazari.html" class="block text-gray-400 hover:text-primary">İlan Pazarı</a>
+        <a href="epin.html" class="block text-white hover:text-primary">E-Pin</a>
+        <a href="blog.html" class="block text-gray-400 hover:text-primary">Blog</a>
+    </div>
+
+    <main class="flex-grow container-custom py-12">
+        <div
+            class="bg-gradient-to-r from-primary/20 to-blue-600/20 rounded-2xl p-8 mb-12 border border-white/10 flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-display font-bold mb-2">En Ucuz E-Pin Ürünleri</h1>
+                <p class="text-gray-300">7/24 Anında teslimat garantisi ile güvenle satın al.</p>
+            </div>
+            <span class="material-icons text-6xl text-white/20">local_offer</span>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Valorant VP -->
+            <div
+                class="bg-background-card rounded-xl border border-white/5 p-4 hover:border-primary/50 transition-colors group">
+                <div
+                    class="aspect-square bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1624138784181-dc7f5b75e526?q=80&w=1000&auto=format&fit=crop"
+                        class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white z-10">Valorant VP</span>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-white/5 hover:bg-primary hover:text-black text-white font-bold py-2 rounded transition-colors">Satın
+                    Al</button>
+            </div>
+
+            <!-- LoL RP -->
+            <div
+                class="bg-background-card rounded-xl border border-white/5 p-4 hover:border-primary/50 transition-colors group">
+                <div
+                    class="aspect-square bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop"
+                        class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white z-10">LoL RP</span>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-white/5 hover:bg-primary hover:text-black text-white font-bold py-2 rounded transition-colors">Satın
+                    Al</button>
+            </div>
+
+            <!-- PUBG UC -->
+            <div
+                class="bg-background-card rounded-xl border border-white/5 p-4 hover:border-primary/50 transition-colors group">
+                <div
+                    class="aspect-square bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599419131669-eecb391307b0?q=80&w=1000&auto=format&fit=crop"
+                        class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white z-10">PUBG UC</span>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-white/5 hover:bg-primary hover:text-black text-white font-bold py-2 rounded transition-colors">Satın
+                    Al</button>
+            </div>
+
+            <!-- Steam Cüzdan -->
+            <div
+                class="bg-background-card rounded-xl border border-white/5 p-4 hover:border-primary/50 transition-colors group">
+                <div
+                    class="aspect-square bg-gray-800 rounded-lg mb-4 flex items-center justify-center relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c2e401f080?q=80&w=2070&auto=format&fit=crop"
+                        class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-2xl font-bold text-white z-10 text-center">Steam<br>Cüzdan</span>
+                    </div>
+                </div>
+                <button
+                    class="w-full bg-white/5 hover:bg-primary hover:text-black text-white font-bold py-2 rounded transition-colors">Satın
+                    Al</button>
+            </div>
+        </div>
+    </main>
+
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50">
+        <span class="material-icons text-3xl">support_agent</span>
+    </button>
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+    </div>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Pazarı - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="text-white hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <a href="giris.html"
+                    class="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors border border-white/10">Giriş
+                    Yap</a>
+                <a href="giris.html?tab=register"
+                    class="bg-primary hover:bg-primary-hover text-black px-5 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/20">Kayıt
+                    Ol</a>
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white ml-2"><span
+                    class="material-icons">menu</span></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-400 hover:text-primary">Ana Sayfa</a>
+        <a href="oyunlar.html" class="block text-gray-400 hover:text-primary">Oyunlar</a>
+        <a href="ilan-pazari.html" class="block text-white hover:text-primary">İlan Pazarı</a>
+        <a href="epin.html" class="block text-gray-400 hover:text-primary">E-Pin</a>
+        <a href="blog.html" class="block text-gray-400 hover:text-primary">Blog</a>
+    </div>
+
+    <main class="flex-grow container-custom py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+
+            <!-- Filters Sidebar -->
+            <aside class="w-full md:w-64 flex-shrink-0 space-y-6">
+                <div class="bg-background-card rounded-xl border border-white/5 p-5">
+                    <h3 class="font-bold text-white mb-4 border-b border-white/5 pb-2">Kategoriler</h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="rounded bg-background-dark border-white/10 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-400">Valorant</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="rounded bg-background-dark border-white/10 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-400">League of Legends</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="rounded bg-background-dark border-white/10 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-400">CS2</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="rounded bg-background-dark border-white/10 text-primary focus:ring-primary">
+                            <span class="text-sm text-gray-400">PUBG Mobile</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-background-card rounded-xl border border-white/5 p-5">
+                    <h3 class="font-bold text-white mb-4 border-b border-white/5 pb-2">Fiyat Aralığı</h3>
+                    <div class="flex items-center gap-2">
+                        <input type="number" placeholder="Min"
+                            class="w-full bg-background-dark border border-white/10 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:border-primary/50">
+                        <span class="text-gray-500">-</span>
+                        <input type="number" placeholder="Max"
+                            class="w-full bg-background-dark border border-white/10 rounded px-2 py-1.5 text-sm text-white focus:outline-none focus:border-primary/50">
+                    </div>
+                    <button
+                        class="w-full mt-3 bg-white/5 hover:bg-white/10 text-white text-xs font-bold py-2 rounded transition-colors">Uygula</button>
+                </div>
+            </aside>
+
+            <!-- Listings Grid -->
+            <div class="flex-grow">
+
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-2xl font-bold">Tüm İlanlar</h2>
+                    <select
+                        class="bg-background-card border border-white/10 rounded px-3 py-1.5 text-sm text-white focus:outline-none">
+                        <option>Önerilen Sıralama</option>
+                        <option>En Yeni İlanlar</option>
+                        <option>Fiyat: Artan</option>
+                        <option>Fiyat: Azalan</option>
+                    </select>
+                </div>
+
+                <div id="listings-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="col-span-full text-center text-gray-400 py-10">İlanlar yükleniyor...</div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-center gap-2 mt-8">
+                    <button
+                        class="w-8 h-8 rounded bg-background-card border border-white/10 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5"><span
+                            class="material-icons text-sm">chevron_left</span></button>
+                    <button
+                        class="w-8 h-8 rounded bg-primary text-black font-bold flex items-center justify-center">1</button>
+                    <button
+                        class="w-8 h-8 rounded bg-background-card border border-white/10 flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/5">2</button>
+                    <button
+                        class="w-8 h-8 rounded bg-background-card border border-white/10 flex items-center justify-center text-gray-500 hover:text-white hover:bg-white/5"><span
+                            class="material-icons text-sm">chevron_right</span></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50">
+        <span class="material-icons text-3xl">support_agent</span>
+    </button>
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+    </div>
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/listing.js"></script>
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, getDoc, setDoc, deleteDoc, collection, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const container = document.getElementById('listings-grid');
+            if (!container) return;
+
+            container.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10">İlanlar yükleniyor...</div>';
+
+            let userFavorites = new Set();
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const favsSnap = await getDocs(collection(db, "users", user.uid, "favorites"));
+                    favsSnap.forEach(doc => userFavorites.add(doc.id));
+                }
+                loadListings();
+            });
+
+            async function loadListings() {
+                let attempts = 0;
+                const maxAttempts = 20;
+
+                while (typeof window.fetchAllListings !== 'function' && attempts < maxAttempts) {
+                    console.log('fetchAllListings not found, waiting...');
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    attempts++;
+                }
+
+                if (typeof window.fetchAllListings === 'function') {
+                    try {
+                        const listings = await window.fetchAllListings({ type: 'sell' });
+
+                        if (listings.length === 0) {
+                            container.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10">Henüz ilan bulunmuyor.</div>';
+                            return;
+                        }
+
+                        container.innerHTML = listings.map(item => {
+                            const isFavorited = userFavorites.has(item.id);
+                            return `
+                            <div class="group bg-background-card rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 relative">
+                                <a href="ilan-detay.html?id=${item.id}" class="block">
+                                    <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                                        <img src="${item.image || 'https://via.placeholder.com/300'}"
+                                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                            alt="Listing">
+                                        ${item.doping && item.doping.includes('on_cikan') ? '<div class="absolute top-3 left-3 bg-primary text-black text-xs font-bold px-2 py-1 rounded">ÖNE ÇIKAN</div>' : ''}
+                                        ${item.doping && item.doping.includes('sicak_firsat') ? '<div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">SICAK</div>' : ''}
+                                    </div>
+                                    <div class="p-4">
+                                        <h3 class="font-bold text-white mb-1 group-hover:text-primary transition-colors truncate">${item.title}</h3>
+                                        <div class="flex items-center justify-between border-t border-white/5 pt-4 mt-2">
+                                            <div class="text-lg font-bold text-primary">₺ ${parseFloat(item.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                                            <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-black transition-colors">
+                                                <span class="material-icons text-sm">shopping_cart</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                                <button data-id="${item.id}" data-title="${item.title}" data-price="${item.price}" data-image="${item.image}" 
+                                    class="fav-btn-pazari absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors ${isFavorited ? 'text-red-500' : ''}">
+                                    <span class="material-icons text-lg">${isFavorited ? 'favorite' : 'favorite_border'}</span>
+                                </button>
+                            </div>
+                            `;
+                        }).join('');
+
+                        setupFavoriteListeners();
+
+                    } catch (e) {
+                        console.error(e);
+                        container.innerHTML = '<div class="col-span-full text-center text-red-500 py-10">Bir hata oluştu.</div>';
+                    }
+                }
+            }
+
+            function setupFavoriteListeners() {
+                container.querySelectorAll('.fav-btn-pazari').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        const user = auth.currentUser;
+                        if (!user) {
+                            alert('İlanı favorilerinize eklemek için giriş yapmalısınız.');
+                            window.location.href = 'giris.html';
+                            return;
+                        }
+
+                        const id = btn.dataset.id;
+                        const favRef = doc(db, "users", user.uid, "favorites", id);
+                        const icon = btn.querySelector('.material-icons');
+
+                        try {
+                            if (userFavorites.has(id)) {
+                                await deleteDoc(favRef);
+                                userFavorites.delete(id);
+                                btn.classList.remove('text-red-500');
+                                icon.textContent = 'favorite_border';
+                            } else {
+                                await setDoc(favRef, {
+                                    title: btn.dataset.title,
+                                    price: btn.dataset.price,
+                                    image: btn.dataset.image,
+                                    addedAt: new Date().toISOString()
+                                });
+                                userFavorites.add(id);
+                                btn.classList.add('text-red-500');
+                                icon.textContent = 'favorite';
+                            }
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    });
+                });
+            }
+        });
+
+    </script>
+</body>
+
+</html>

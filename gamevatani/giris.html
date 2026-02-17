@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap / Kayıt Ol - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body
+    class="bg-background-dark text-white min-h-screen flex items-center justify-center p-4 font-sans relative overflow-hidden">
+
+    <!-- Background Decor -->
+    <div class="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/20 rounded-full blur-[150px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-600/20 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- Auth Container -->
+    <div
+        class="relative z-10 w-full max-w-5xl h-[600px] bg-background-card border border-white/5 rounded-2xl shadow-2xl overflow-hidden flex">
+
+        <!-- Left Side: Banner (Hidden on Mobile) -->
+        <div class="hidden lg:flex w-1/2 relative flex-col justify-between p-12 bg-cover bg-center"
+            style="background-image: url('https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=2000&auto=format&fit=crop');">
+            <div class="absolute inset-0 bg-background-dark/80 backdrop-blur-sm"></div> <!-- Overlay -->
+
+            <div class="relative z-10">
+                <a href="index.html" class="flex items-center gap-2 group mb-8">
+                    <div
+                        class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                        <span class="material-icons text-primary">sports_esports</span>
+                    </div>
+                    <span class="text-2xl font-display font-bold text-white">Game<span
+                            class="text-primary">Vatani</span></span>
+                </a>
+                <h2 class="text-4xl font-display font-bold leading-tight mb-4">
+                    Oyun Dünyasının <br>
+                    <span class="text-primary">Lider Pazaryeri</span>
+                </h2>
+                <p class="text-gray-400">Binlerce oyuncu arasına katıl, güvenli alışverişin tadını çıkar. İlan ver,
+                    satış yap veya hayalindeki hesabı satın al.</p>
+            </div>
+
+            <div class="relative z-10 grid grid-cols-2 gap-4">
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur">
+                    <div class="text-2xl font-bold text-primary mb-1">100%</div>
+                    <div class="text-xs text-gray-400">Güvenli Ödeme</div>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-4 rounded-xl backdrop-blur">
+                    <div class="text-2xl font-bold text-primary mb-1">7/24</div>
+                    <div class="text-xs text-gray-400">Canlı Destek</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Forms -->
+        <div class="w-full lg:w-1/2 p-8 md:p-12 flex flex-col justify-center relative">
+            <a href="index.html" class="absolute top-6 right-6 text-gray-500 hover:text-white transition-colors">
+                <span class="material-icons">close</span>
+            </a>
+
+            <!-- Tabs -->
+            <div class="flex mb-8 bg-background-dark p-1 rounded-lg w-max mx-auto lg:mx-0">
+                <button id="tab-login"
+                    class="px-6 py-2 rounded-md text-sm font-bold bg-primary text-black shadow-lg transition-all"
+                    onclick="switchTab('login')">Giriş Yap</button>
+                <button id="tab-register"
+                    class="px-6 py-2 rounded-md text-sm font-medium text-gray-400 hover:text-white transition-all"
+                    onclick="switchTab('register')">Kayıt Ol</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="form-login" class="space-y-4 animate-fade-in block">
+                <h3 class="text-2xl font-bold mb-1">Tekrar Hoşgeldin! 👋</h3>
+                <p class="text-gray-400 text-sm mb-6">Hesabına giriş yap ve alışverişe başla.</p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">E-Posta Adresi</label>
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">email</span>
+                            <input type="email" id="login-email" placeholder="ornek@email.com"
+                                class="w-full bg-background-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <label class="block text-xs font-medium text-gray-400">Şifre</label>
+                            <button type="button" onclick="openForgotModal()"
+                                class="text-xs text-primary hover:underline focus:outline-none">Şifremi
+                                Unuttum?</button>
+                        </div>
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">lock</span>
+                            <input type="password" id="login-password" placeholder="••••••••"
+                                class="w-full bg-background-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" id="login-submit"
+                    class="w-full bg-primary hover:bg-primary-hover text-black font-bold py-3 rounded-lg transition-colors shadow-lg shadow-primary/20 mt-6">
+                    Giriş Yap
+                </button>
+
+                <div class="relative flex items-center justify-center my-6">
+                    <div class="h-px bg-white/10 w-full absolute"></div>
+                    <span class="bg-background-card px-3 text-xs text-gray-500 relative z-10">VEYA</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <button type="button" onclick="googleLogin()"
+                        class="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-2.5 text-sm font-medium transition-colors">
+                        <i class="fab fa-google text-red-500"></i> Google
+                    </button>
+                    <button type="button"
+                        class="flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg py-2.5 text-sm font-medium transition-colors cursor-not-allowed opacity-50">
+                        <i class="fab fa-discord text-indigo-400"></i> Discord
+                    </button>
+                </div>
+            </form>
+
+            <!-- Register Form -->
+            <form id="form-register" class="space-y-4 animate-fade-in hidden">
+                <h3 class="text-2xl font-bold mb-1">Hesap Oluştur 🚀</h3>
+                <p class="text-gray-400 text-sm mb-6">Aramıza katıl ve fırsatları yakala.</p>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Kullanıcı Adı</label>
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">person</span>
+                            <input type="text" id="reg-username" placeholder="Kullanıcı adı seçin"
+                                class="w-full bg-background-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">E-Posta Adresi</label>
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">email</span>
+                            <input type="email" id="reg-email" placeholder="ornek@email.com"
+                                class="w-full bg-background-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Şifre</label>
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-2.5 text-gray-500 text-sm">lock</span>
+                            <input type="password" id="reg-password" placeholder="••••••••"
+                                class="w-full bg-background-dark border border-white/10 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 text-white transition-colors">
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2 pt-2">
+                        <input type="checkbox" id="terms"
+                            class="mt-1 bg-background-dark border-white/20 rounded text-primary focus:ring-primary focus:ring-offset-background-card">
+                        <label for="terms" class="text-xs text-gray-500">
+                            <a href="#" class="text-primary hover:underline">Kullanıcı Sözleşmesi</a>'ni ve <a href="#"
+                                class="text-primary hover:underline">Gizlilik Politikası</a>'nı okudum,
+                            kabul ediyorum.
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="reg-submit"
+                    class="w-full bg-primary hover:bg-primary-hover text-black font-bold py-3 rounded-lg transition-colors shadow-lg shadow-primary/20 mt-6">
+                    Kayıt Ol
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- Password Recovery Modal -->
+    <div id="forgot-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div
+            class="bg-background-card border border-white/10 rounded-2xl p-8 max-w-md w-full relative animate-scale-in">
+            <button onclick="closeForgotModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <span class="material-icons">close</span>
+            </button>
+
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-icons text-primary text-3xl">lock_reset</span>
+                </div>
+                <h2 class="text-2xl font-bold">Şifreni mi Unuttun?</h2>
+                <p class="text-gray-400 text-sm mt-2">Endişelenme! E-posta adresinle şifreni sıfırlayabilirsin.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-2">E-Posta Adresi</label>
+                    <input type="email" id="recovery-input" placeholder="ornek@email.com"
+                        class="w-full bg-background-dark border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                </div>
+
+                <button type="button" onclick="resetPassword()"
+                    class="w-full bg-primary hover:bg-primary-hover text-black font-bold py-3 rounded-xl transition-all shadow-lg shadow-primary/20">
+                    Sıfırlama Bağlantısı Gönder
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

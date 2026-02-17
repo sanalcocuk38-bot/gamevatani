@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlanlarım - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Header -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <!-- User Menu (Managed by main.js) -->
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Fallback if JS fails -->
+                <div class="flex items-center gap-3 pl-4 border-l border-white/10">
+                    <div class="text-right hidden sm:block">
+                        <div class="text-xs text-gray-400">Hoşgeldin,</div>
+                        <div class="text-sm font-bold text-white">Oyuncu123</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-gray-700 overflow-hidden border-2 border-primary/30">
+                        <img src="https://ui-avatars.com/api/?name=Oyuncu+123&background=random"
+                            class="w-full h-full object-cover" alt="Avatar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container-custom py-8">
+        <div class="grid lg:grid-cols-4 gap-8">
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-1">
+                <div class="bg-background-card rounded-xl border border-white/5 p-2 space-y-1 sticky top-24">
+                    <a href="profil-duzenle.html"
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-all group">
+                        <span class="material-icons group-hover:text-primary">person</span> Profil Bilgileri
+                    </a>
+                    <a href="ilanlarim.html"
+                        class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary font-bold">
+                        <span class="material-icons">list_alt</span> İlanlarım
+                    </a>
+                    <button onclick="showSection('Siparişlerim')"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-all group">
+                        <span class="material-icons group-hover:text-primary">shopping_bag</span> Siparişlerim
+                    </button>
+                    <button onclick="showSection('Cüzdan & Bakiye')"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-all group">
+                        <span class="material-icons group-hover:text-primary">account_balance_wallet</span> Cüzdan &
+                        Bakiye
+                    </button>
+                    <button onclick="showSection('Favorilerim')"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-all group">
+                        <span class="material-icons group-hover:text-primary">favorite</span> Favorilerim
+                    </button>
+                    <button onclick="showSection('Destek Talepleri')"
+                        class="w-full flex items-center gap-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5 hover:text-white transition-all group">
+                        <span class="material-icons group-hover:text-primary">support_agent</span> Destek Talepleri
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Content Area -->
+            <div id="dashboard-content" class="lg:col-span-3 space-y-6">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h1 class="text-2xl font-bold">İlanlarım</h1>
+                        <p class="text-gray-400 text-sm">Satış ilanlarınızı buradan yönetin.</p>
+                    </div>
+                    <a href="ilan-ekle.html"
+                        class="bg-primary hover:bg-primary-hover text-black px-6 py-2.5 rounded-lg font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        <span class="material-icons">add_circle</span> İlan Ekle
+                    </a>
+                </div>
+
+                <!-- Listings -->
+                <div id="listings-container" class="space-y-4">
+                    <!-- Static examples will be replaced/appended by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/listing.js"></script>
+    <script type="module">
+        import { auth } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Wait for auth to be ready
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    renderListings();
+                } else {
+                    document.getElementById('listings-container').innerHTML = '<p class="text-gray-500 text-center py-8">Lütfen giriş yapınız.</p>';
+                }
+            });
+        });
+
+        async function renderListings() {
+            const container = document.getElementById('listings-container');
+            container.innerHTML = '<p class="text-gray-500 text-center">Yükleniyor...</p>';
+
+            try {
+                // Wait for listing.js module to load and expose fetchMyListings
+                let attempts = 0;
+                const maxAttempts = 20;
+                while (typeof window.fetchMyListings !== 'function' && attempts < maxAttempts) {
+                    await new Promise(resolve => setTimeout(resolve, 200));
+                    attempts++;
+                }
+
+                if (typeof window.fetchMyListings === 'function') {
+                    const listings = await window.fetchMyListings();
+
+                    if (listings.length === 0) {
+                        container.innerHTML = '<p class="text-gray-500 text-center py-8">Henüz hiç ilanınız yok.</p>';
+                        return;
+                    }
+
+                    container.innerHTML = listings.map(item => `
+                        <div class="listing-item bg-background-card border border-white/5 p-4 rounded-xl flex flex-col md:flex-row gap-4 items-center animate-fade-in" data-id="${item.id}">
+                            <img src="${item.image || 'https://via.placeholder.com/300'}"
+                                class="w-full md:w-32 h-20 object-cover rounded-lg" alt="Thumb">
+                            <div class="flex-grow">
+                                <h3 class="font-bold text-lg">${item.title}</h3>
+                                <p class="text-gray-400 text-sm">₺ ${parseFloat(item.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</p>
+                            </div>
+                            <div class="flex gap-2 w-full md:w-auto">
+                                <button onclick="editItem('${item.id}')" class="flex-1 md:flex-none bg-white/5 hover:bg-white/10 px-4 py-2 rounded text-sm transition-colors">Düzenle</button>
+                                <button onclick="deleteItem('${item.id}', this)"
+                                    class="flex-1 md:flex-none bg-red-500/10 hover:bg-red-500/20 text-red-500 px-4 py-2 rounded text-sm transition-colors">Sil</button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                } else {
+                    container.innerHTML = '<p class="text-red-500 text-center">Hata: İlan sistemi yüklenemedi. Sayfayı yenileyin.</p>';
+                }
+
+            } catch (error) {
+                console.error(error);
+                container.innerHTML = '<p class="text-red-500 text-center">İlanlar yüklenirken hata oluştu.</p>';
+            }
+        }
+
+        // Attach global helpers for inline onclick handlers
+        window.editItem = function (id) {
+            // Need to fetch item data to save to LS for the edit page to pick up (temporary hybrid solution)
+            // Or better, pass ID in URL.
+            // For now, let's just redirect with ID.
+            window.location.href = 'ilan-ekle.html?mode=edit&id=' + id;
+        }
+
+        window.deleteItem = async function (id, btn) {
+            if (confirm('Bu ilanı silmek istediğinize emin misiniz?')) {
+                const item = btn.closest('.listing-item');
+                item.style.opacity = '0.5';
+
+                try {
+                    await window.deleteListing(id);
+                    item.remove();
+                } catch (e) {
+                    alert("Silinemedi: " + e.message);
+                    item.style.opacity = '1';
+                }
+            }
+        }
+    </script>
+    <script>
+        function showSection(name) {
+            const content = document.getElementById('dashboard-content');
+            content.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-20 bg-background-card rounded-2xl border border-dashed border-white/10">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                        <span class="material-icons text-primary text-4xl">inventory_2</span>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">${name}</h2>
+                    <p class="text-gray-400">Henüz burada bir kayıt bulunmuyor.</p>
+                    <a href="ilanlarim.html" class="mt-6 text-primary hover:underline text-sm flex items-center gap-1">
+                        <span class="material-icons text-sm">arrow_back</span> İlanlarıma Dön
+                    </a>
+                </div>
+            `;
+        }
+    </script>
+</body>
+
+
+</html>

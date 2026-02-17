@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVatani - En Güvenilir Oyun Pazarı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Top Bar -->
+    <a href="epin.html"
+        class="block bg-primary hover:bg-primary-hover transition-colors text-black text-xs font-bold py-1 text-center">
+        ⚡ Haftanın Fırsatı: Valorant VP indirimleri başladı! Hemen İncele >
+    </a>
+
+    <!-- Header -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="text-white hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <!-- Search & Actions -->
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <div class="hidden md:flex relative">
+                    <input type="text" placeholder="Oyun veya ilan ara..."
+                        class="bg-background-dark border border-white/10 rounded-full px-4 py-2 text-sm w-64 focus:outline-none focus:border-primary/50 text-white placeholder-gray-500">
+                    <span class="material-icons absolute right-3 top-2 text-gray-500 text-sm">search</span>
+                </div>
+
+                <a href="giris.html"
+                    class="bg-white/5 hover:bg-white/10 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors border border-white/10">
+                    Giriş Yap
+                </a>
+                <a href="giris.html?tab=register"
+                    class="bg-primary hover:bg-primary-hover text-black px-5 py-2 rounded-lg text-sm font-bold transition-colors shadow-lg shadow-primary/20">
+                    Kayıt Ol
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="#" class="block text-white hover:text-primary">Ana Sayfa</a>
+        <a href="#" class="block text-gray-400 hover:text-primary">Oyunlar</a>
+        <a href="#" class="block text-gray-400 hover:text-primary">İlan Pazarı</a>
+        <a href="#" class="block text-gray-400 hover:text-primary">E-Pin</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-12 pb-20 overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-7xl opacity-20 pointer-events-none">
+            <div class="absolute top-20 left-20 w-72 h-72 bg-primary rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-600 rounded-full blur-[120px]"></div>
+        </div>
+
+        <div class="container-custom relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div
+                    class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs font-semibold text-primary">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Güvenilir Oyun Alışverişinin Adresi
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-display font-bold leading-tight">
+                    Oyun Dünyasının <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-green-300">Kalbi
+                        Burada</span>
+                    Atıyor
+                </h1>
+                <p class="text-gray-400 text-lg leading-relaxed max-w-lg">
+                    Hesap, item, gold ve daha fazlası için doğru adres. Binlerce oyuncunun tercihi GameVatani ile
+                    güvenli alışverişin keyfini çıkarın.
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="ilan-pazari.html"
+                        class="bg-primary hover:bg-primary-hover text-black px-8 py-4 rounded-xl font-bold transition-all transform hover:scale-105 shadow-xl shadow-primary/20 flex items-center gap-2">
+                        <span class="material-icons">explore</span>
+                        İlanları Keşfet
+                    </a>
+                    <a href="ilan-ekle.html"
+                        class="bg-white/5 hover:bg-white/10 text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/10 flex items-center gap-2">
+                        <span class="material-icons">sell</span>
+                        Hemen Satış Yap
+                    </a>
+                </div>
+
+                <!-- Trust Stats -->
+                <div class="grid grid-cols-3 gap-8 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-2xl font-bold text-white">15K+</div>
+                        <div class="text-sm text-gray-500">Mutlu Müşteri</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">50K+</div>
+                        <div class="text-sm text-gray-500">Tamamlanan İşlem</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-white">4.9/5</div>
+                        <div class="text-sm text-gray-500">Müşteri Puanı</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative lg:h-[600px] flex items-center justify-center">
+                <!-- Decorative Cards -->
+                <div
+                    class="relative w-full max-w-md aspect-[4/5] bg-gradient-to-br from-white/10 to-transparent rounded-2xl border border-white/10 backdrop-blur-sm p-2 rotate-3 animate-float">
+                    <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop"
+                        class="w-full h-full object-cover rounded-xl opacity-80 mix-blend-overlay" alt="Game Art">
+                    <div
+                        class="absolute bottom-6 left-6 right-6 bg-background-card/90 backdrop-blur p-4 rounded-xl border border-white/10 shadow-lg">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div
+                                class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-bold">
+                                V</div>
+                            <div>
+                                <h4 class="font-bold text-white">Valorant</h4>
+                                <p class="text-xs text-gray-400">En popüler kategori</p>
+                            </div>
+                        </div>
+                        <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                            <div class="bg-primary w-3/4 h-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="border-y border-white/5 bg-white/[0.02]">
+        <div class="container-custom py-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                        <span class="material-icons">flash_on</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Anında Teslimat</h3>
+                        <p class="text-xs text-gray-400">7/24 Otomatik sistem</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+                        <span class="material-icons">security</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Güvenli Ödeme</h3>
+                        <p class="text-xs text-gray-400">3D Secure koruması</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div
+                        class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center text-purple-400">
+                        <span class="material-icons">support_agent</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">Canlı Destek</h3>
+                        <p class="text-xs text-gray-400">Her an yanınızdayız</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center text-green-400">
+                        <span class="material-icons">price_check</span>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-white">En İyi Fiyat</h3>
+                        <p class="text-xs text-gray-400">Komisyonsuz satışlar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Listings -->
+    <section class="py-20">
+        <div class="container-custom space-y-12">
+            <div class="flex items-end justify-between">
+                <div>
+                    <h2 class="text-3xl font-display font-bold mb-2">Vitrin İlanları 🔥</h2>
+                    <p class="text-gray-400">Öne çıkan en popüler hesaplar ve ürünler.</p>
+                </div>
+                <a href="ilan-pazari.html"
+                    class="text-primary hover:text-white transition-colors flex items-center gap-1 font-medium">
+                    Tümünü Gör <span class="material-icons text-sm">arrow_forward</span>
+                </a>
+            </div>
+
+            <div id="showcase-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="col-span-full text-center text-gray-400 py-10">
+                    <span class="material-icons animate-spin text-primary text-3xl">refresh</span>
+                    <p class="mt-2">İlanlar yükleniyor...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const grid = document.getElementById('showcase-grid');
+            if (!grid) return;
+
+            try {
+                let snapshot;
+                try {
+                    // İlk deneme: createdAt'e göre sıralı
+                    const q = query(collection(db, "listings"), orderBy("createdAt", "desc"), limit(8));
+                    snapshot = await getDocs(q);
+                } catch (indexError) {
+                    console.warn("orderBy sorgusu başarısız, index eksik olabilir. Sırasız deneniyor...", indexError);
+                    // Fallback: sırasız çek
+                    const fallbackQ = query(collection(db, "listings"), limit(8));
+                    snapshot = await getDocs(fallbackQ);
+                }
+
+                const listings = [];
+                snapshot.forEach(doc => listings.push({ id: doc.id, ...doc.data() }));
+
+                // Doping'li (öne çıkan) ilanları önce göster
+                listings.sort((a, b) => {
+                    const aFeatured = a.doping && a.doping.includes('on_cikan') ? 1 : 0;
+                    const bFeatured = b.doping && b.doping.includes('on_cikan') ? 1 : 0;
+                    return bFeatured - aFeatured;
+                });
+
+                const topListings = listings.slice(0, 4);
+
+                if (topListings.length === 0) {
+                    grid.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10">Henüz ilan bulunmuyor.</div>';
+                    return;
+                }
+
+                grid.innerHTML = topListings.map(item => `
+                    <a href="ilan-detay.html?id=${item.id}"
+                        class="group bg-background-card rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5">
+                        <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                            <img src="${item.image || 'https://images.unsplash.com/photo-1624138784181-dc7f5b75e526?q=80&w=300'}"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                alt="${item.title}">
+                            ${item.doping && item.doping.includes('on_cikan') ? '<div class="absolute top-3 left-3 bg-primary text-black text-xs font-bold px-2 py-1 rounded">ÖNE ÇIKAN</div>' : ''}
+                            ${item.doping && item.doping.includes('sicak_firsat') ? '<div class="absolute top-3 right-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">SICAK</div>' : ''}
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-white mb-1 group-hover:text-primary transition-colors truncate">${item.title}</h3>
+                            <p class="text-xs text-gray-500 mb-4 line-clamp-2">${item.description || ''}</p>
+                            <div class="flex items-center justify-between border-t border-white/5 pt-4">
+                                <div class="text-lg font-bold text-primary">₺ ${parseFloat(item.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                                <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-black transition-colors">
+                                    <span class="material-icons text-sm">shopping_cart</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                `).join('');
+
+            } catch (e) {
+                console.error("Vitrin ilanları yüklenirken hata:", e);
+                grid.innerHTML = `<div class="col-span-full text-center py-10">
+                    <p class="text-red-500 font-bold mb-2">İlanlar yüklenirken hata oluştu</p>
+                    <p class="text-gray-500 text-sm">${e.message}</p>
+                </div>`;
+            }
+        });
+    </script>
+
+    <!-- Popular Categories -->
+    <section class="py-20 bg-white/[0.02] border-y border-white/5">
+        <div class="container-custom">
+            <h2 class="text-3xl font-display font-bold mb-12 text-center">Popüler Kategoriler</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <a href="kategori.html?game=valorant"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        🎮</div>
+                    <h3 class="font-bold text-white mb-1">Valorant</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count" data-game="valorant">...</span> İlan
+                    </p>
+                </a>
+                <a href="kategori.html?game=league_of_legends"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        💎</div>
+                    <h3 class="font-bold text-white mb-1">LoL</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count"
+                            data-game="league_of_legends">...</span> İlan</p>
+                </a>
+                <a href="kategori.html?game=cs2"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        👥</div>
+                    <h3 class="font-bold text-white mb-1">CS2</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count" data-game="cs2">...</span> İlan</p>
+                </a>
+                <a href="kategori.html?game=pubg_mobile"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        🕹️</div>
+                    <h3 class="font-bold text-white mb-1">PUBG Mobile</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count" data-game="pubg_mobile">...</span> İlan
+                    </p>
+                </a>
+                <a href="kategori.html?game=metin2"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        🗡️</div>
+                    <h3 class="font-bold text-white mb-1">Metin2</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count" data-game="metin2">...</span> İlan</p>
+                </a>
+                <a href="kategori.html?game=knight_online"
+                    class="group bg-background-card p-6 rounded-xl border border-white/5 hover:border-primary/50 transition-all text-center hover:-translate-y-1">
+                    <div
+                        class="w-16 h-16 mx-auto bg-gray-800 rounded-full flex items-center justify-center mb-4 text-2xl group-hover:bg-primary group-hover:text-black transition-colors">
+                        🎁</div>
+                    <h3 class="font-bold text-white mb-1">Knight Online</h3>
+                    <p class="text-[10px] text-gray-500"><span class="idx-count" data-game="knight_online">...</span>
+                        İlan</p>
+                </a>
+            </div>
+
+            <script type="module">
+                import { db } from './js/firebase-config.js';
+                import { collection, query, where, getCountFromServer } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+                document.addEventListener('DOMContentLoaded', async () => {
+                    const counts = document.querySelectorAll('.idx-count');
+                    for (const el of counts) {
+                        try {
+                            const q = query(collection(db, "listings"), where("category", "==", el.dataset.game));
+                            const snap = await getCountFromServer(q);
+                            el.textContent = snap.data().count.toLocaleString('tr-TR');
+                        } catch (e) { el.textContent = "0"; }
+                    }
+                });
+            </script>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-background-card pt-16 pb-8 border-t border-white/5">
+        <div class="container-custom">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-primary text-sm">sports_esports</span>
+                        </div>
+                        <span class="text-xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+                    </a>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6">
+                        Türkiye'nin en güvenilir oyuncu pazarı. İtem, hesap ve e-pin alışverişlerinizi güvenle yapın.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-black transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-black transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-black transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Hızlı Erişim</h4>
+                    <ul class="space-y-3 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Valorant Hesap Satış</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">LoL Hesap Satış</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">CS2 Skin Pazarı</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">PUBG Mobile UC</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Kurumsal</h4>
+                    <ul class="space-y-3 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Hakkımızda</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Kullanıcı Sözleşmesi</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Gizlilik Politikası</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">İletişim</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6">Yardım</h4>
+                    <ul class="space-y-3 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Sıkça Sorulan Sorular</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Hesap Almak İstiyorum</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Hesap Satmak İstiyorum</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Canlı Destek</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">© 2026 GameVatani.com Tüm hakları saklıdır.</p>
+                <div class="flex gap-4 opacity-50">
+                    <i class="fab fa-cc-visa text-2xl"></i>
+                    <i class="fab fa-cc-mastercard text-2xl"></i>
+                    <i class="fas fa-credit-card text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Help Button -->
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50 group">
+        <span class="material-icons text-3xl group-hover:rotate-12 transition-transform">support_agent</span>
+        <span class="absolute right-0 top-0 flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-200 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-green-100"></span>
+        </span>
+    </button>
+
+    <!-- Live Support Widget (Hidden by default) -->
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+        <div class="bg-primary p-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                    <span class="material-icons text-white">smart_toy</span>
+                </div>
+                <div class="text-white">
+                    <h4 class="font-bold">Canlı Destek</h4>
+                    <p class="text-xs opacity-90">Çevrimiçi</p>
+                </div>
+            </div>
+            <button id="close-support" class="text-white/80 hover:text-white">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="p-4 h-80 overflow-y-auto space-y-4 bg-background-dark/50">
+            <!-- Bot Message -->
+            <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-icons text-primary text-xs">smart_toy</span>
+                </div>
+                <div class="bg-background-card border border-white/5 p-3 rounded-2xl rounded-tl-none">
+                    <p class="text-sm text-gray-300">Merhaba! GameVatani Canlı Destek hattına hoş geldiniz. 👋 Size
+                        nasıl yardımcı olabilirim?</p>
+                </div>
+            </div>
+            <!-- Quick Actions -->
+            <div class="flex flex-wrap gap-2 pl-11">
+                <button
+                    class="bg-white/5 hover:bg-white/10 text-xs text-primary border border-primary/20 px-3 py-1.5 rounded-full transition-colors">Sipariş
+                    Durumu</button>
+                <button
+                    class="bg-white/5 hover:bg-white/10 text-xs text-primary border border-primary/20 px-3 py-1.5 rounded-full transition-colors">Bakiye
+                    Yükleme</button>
+                <button
+                    class="bg-white/5 hover:bg-white/10 text-xs text-primary border border-primary/20 px-3 py-1.5 rounded-full transition-colors">Hesap
+                    Satış</button>
+            </div>
+        </div>
+        <div class="p-4 bg-background-card border-t border-white/5">
+            <div class="relative">
+                <input type="text" placeholder="Mesajınızı yazın..."
+                    class="w-full bg-background-dark border border-white/10 rounded-xl pl-4 pr-10 py-3 text-sm focus:outline-none focus:border-primary/50 text-white">
+                <button class="absolute right-3 top-3 text-primary hover:text-primary-hover">
+                    <span class="material-icons text-sm">send</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Discover Modal -->
+    <div id="discover-modal"
+        class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-background-card border border-white/10 rounded-2xl p-8 max-w-4xl w-full relative scale-95 transition-transform duration-300">
+            <button id="close-discover" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                <span class="material-icons">close</span>
+            </button>
+
+            <h2 class="text-3xl font-display font-bold mb-8 text-center">Keşfetmeye Başla</h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="ilan-pazari.html"
+                    class="group flex flex-col items-center gap-4 p-6 rounded-xl bg-white/5 hover:bg-primary/10 transition-colors border border-white/5 hover:border-primary/50">
+                    <div
+                        class="w-20 h-20 rounded-full bg-red-500/20 text-red-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-icons text-4xl">sports_esports</span>
+                    </div>
+                    <span class="font-bold text-lg group-hover:text-primary transition-colors">FPS Oyunları</span>
+                </a>
+                <a href="ilan-pazari.html"
+                    class="group flex flex-col items-center gap-4 p-6 rounded-xl bg-white/5 hover:bg-primary/10 transition-colors border border-white/5 hover:border-primary/50">
+                    <div
+                        class="w-20 h-20 rounded-full bg-blue-500/20 text-blue-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-icons text-4xl">shield</span>
+                    </div>
+                    <span class="font-bold text-lg group-hover:text-primary transition-colors">MOBA</span>
+                </a>
+                <a href="ilan-pazari.html"
+                    class="group flex flex-col items-center gap-4 p-6 rounded-xl bg-white/5 hover:bg-primary/10 transition-colors border border-white/5 hover:border-primary/50">
+                    <div
+                        class="w-20 h-20 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-icons text-4xl">forest</span>
+                    </div>
+                    <span class="font-bold text-lg group-hover:text-primary transition-colors">Survival</span>
+                </a>
+                <a href="epin.html"
+                    class="group flex flex-col items-center gap-4 p-6 rounded-xl bg-white/5 hover:bg-primary/10 transition-colors border border-white/5 hover:border-primary/50">
+                    <div
+                        class="w-20 h-20 rounded-full bg-yellow-500/20 text-yellow-500 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <span class="material-icons text-4xl">vpn_key</span>
+                    </div>
+                    <span class="font-bold text-lg group-hover:text-primary transition-colors">E-Pin & Key</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

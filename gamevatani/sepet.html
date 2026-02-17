@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sepetim - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Managed by main.js -->
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow container-custom py-12">
+        <h1 class="text-3xl font-display font-bold mb-8">Sepetim</h1>
+
+        <div id="cart-loading" class="text-center py-20">
+            <span class="material-icons text-5xl animate-spin text-primary mb-4">sync</span>
+            <p class="text-gray-400">Sepetiniz yükleniyor...</p>
+        </div>
+
+        <div id="cart-content" class="hidden">
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2 space-y-4" id="cart-items-container">
+                    <!-- Dynamic Items -->
+                </div>
+
+                <!-- Summary & Installments -->
+                <div class="lg:col-span-1">
+                    <div class="bg-background-card rounded-xl border border-white/5 p-6 sticky top-24">
+                        <h2 class="text-xl font-bold mb-6">Sipariş Özeti</h2>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between text-gray-400">
+                                <span>Ara Toplam</span>
+                                <span id="subtotal">₺ 0,00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-400">
+                                <span>Hizmet Bedeli (%)</span>
+                                <span>₺ 0,00</span>
+                            </div>
+                            <div
+                                class="border-t border-white/5 pt-4 flex justify-between text-xl font-bold text-primary">
+                                <span>Toplam</span>
+                                <span id="total">₺ 0,00</span>
+                            </div>
+                        </div>
+
+                        <!-- Installment Options -->
+                        <div class="mb-8">
+                            <h3 class="text-sm font-bold text-gray-400 uppercase mb-4 tracking-wider">Taksit Seçenekleri
+                            </h3>
+                            <div class="space-y-2" id="installment-list">
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-lg border border-primary bg-primary/5 cursor-pointer">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="installment" value="1" checked class="accent-primary">
+                                        <span class="text-sm font-medium">Tek Çekim</span>
+                                    </div>
+                                    <span class="text-sm font-bold text-white total-val">₺ 0,00</span>
+                                </label>
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-lg border border-white/5 hover:border-white/10 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="installment" value="3" class="accent-primary">
+                                        <span class="text-sm font-medium">3 Taksit</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">3 x <span class="inst-val">₺ 0,00</span></span>
+                                </label>
+                                <label
+                                    class="flex items-center justify-between p-3 rounded-lg border border-white/5 hover:border-white/10 cursor-pointer transition-colors">
+                                    <div class="flex items-center gap-3">
+                                        <input type="radio" name="installment" value="6" class="accent-primary">
+                                        <span class="text-sm font-medium">6 Taksit</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">6 x <span class="inst-val">₺ 0,00</span></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button id="checkout-btn"
+                            class="w-full bg-primary hover:bg-primary-hover text-black font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] active:scale-95 shadow-lg shadow-primary/20">
+                            Ödeme Yap
+                        </button>
+
+                        <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-500">
+                            <span class="material-icons text-sm">security</span>
+                            256-Bit SSL Güvenli Ödeme
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty Cart -->
+        <div id="cart-empty" class="hidden text-center py-20 bg-background-card rounded-2xl border border-white/5">
+            <div class="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 text-gray-500">
+                <span class="material-icons text-4xl">shopping_cart</span>
+            </div>
+            <h2 class="text-2xl font-bold mb-2">Sepetiniz Boş</h2>
+            <p class="text-gray-400 mb-8">Henüz sepetinize bir ürün eklemediniz.</p>
+            <a href="ilan-pazari.html"
+                class="inline-block bg-primary text-black font-bold px-8 py-3 rounded-xl hover:bg-primary-hover transition-colors">
+                Alışverişe Başla
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-background-card pt-12 pb-6 border-t border-white/5 mt-12">
+        <div class="container-custom flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-500">© 2026 GameVatani.com</p>
+            <div class="flex gap-4 opacity-50">
+                <i class="fab fa-cc-visa text-2xl"></i>
+                <i class="fab fa-cc-mastercard text-2xl"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { collection, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    window.location.href = 'giris.html';
+                    return;
+                }
+                loadCart(user.uid);
+            });
+
+            async function loadCart(uid) {
+                const loading = document.getElementById('cart-loading');
+                const content = document.getElementById('cart-content');
+                const empty = document.getElementById('cart-empty');
+                const container = document.getElementById('cart-items-container');
+
+                try {
+                    const snap = await getDocs(collection(db, "users", uid, "cart"));
+                    const items = [];
+                    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+
+                    loading.classList.add('hidden');
+                    if (items.length === 0) {
+                        empty.classList.remove('hidden');
+                        return;
+                    }
+
+                    content.classList.remove('hidden');
+                    let totalVal = 0;
+
+                    container.innerHTML = items.map(item => {
+                        const price = parseFloat(item.price || 0);
+                        totalVal += price;
+                        return `
+                        <div class="bg-background-card p-4 rounded-xl border border-white/5 flex gap-4 items-center">
+                            <div class="w-24 h-16 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
+                                <img src="${item.image || 'https://via.placeholder.com/300'}" class="w-full h-full object-cover" alt="">
+                            </div>
+                            <div class="flex-grow">
+                                <h3 class="font-bold text-white text-sm line-clamp-1">${item.title}</h3>
+                                <div class="text-primary font-bold">₺ ${price.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                            </div>
+                            <button onclick="removeFromCart('${item.id}')" class="p-2 text-gray-500 hover:text-red-500 transition-colors">
+                                <span class="material-icons">delete_outline</span>
+                            </button>
+                        </div>
+                        `;
+                    }).join('');
+
+                    updateTotals(totalVal);
+
+                } catch (e) {
+                    console.error(e);
+                    alert("Sepet yüklenirken hata oluştu.");
+                }
+            }
+
+            function updateTotals(total) {
+                document.getElementById('subtotal').textContent = `₺ ${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+                document.getElementById('total').textContent = `₺ ${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+
+                // Update installments
+                document.querySelector('.total-val').textContent = `₺ ${total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+                document.querySelectorAll('.inst-val').forEach((el, idx) => {
+                    const count = [3, 6][idx];
+                    const instPrice = total / count;
+                    el.textContent = `₺ ${instPrice.toLocaleString('tr-TR', { minimumFractionDigits: 2 })}`;
+                });
+            }
+
+            window.removeFromCart = async function (id) {
+                const user = auth.currentUser;
+                if (!user) return;
+                try {
+                    await deleteDoc(doc(db, "users", user.uid, "cart", id));
+                    location.reload();
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Ekle - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Auth buttons populated by main.js -->
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white ml-2"><span
+                    class="material-icons">menu</span></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-400 hover:text-primary">Ana Sayfa</a>
+        <a href="oyunlar.html" class="block text-white hover:text-primary">Oyunlar</a>
+        <a href="ilan-pazari.html" class="block text-gray-400 hover:text-primary">İlan Pazarı</a>
+        <a href="epin.html" class="block text-gray-400 hover:text-primary">E-Pin</a>
+        <a href="blog.html" class="block text-gray-400 hover:text-primary">Blog</a>
+    </div>
+
+    <main class="flex-grow container-custom py-12">
+        <div class="max-w-4xl mx-auto">
+            <div class="mb-8">
+                <h1 class="text-3xl font-display font-bold mb-2">Yeni İlan Ekle</h1>
+                <p class="text-gray-400">Hızlıca ilan ver, milyonlarca oyuncuya ulaş.</p>
+            </div>
+
+            <form id="create-listing-form" class="space-y-8">
+
+                <!-- Listing Type Selection -->
+                <div class="bg-background-card border border-white/5 p-6 rounded-2xl">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">sell</span> İlan Tipi
+                    </h2>
+                    <div class="flex gap-4">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="type" value="sell" class="peer hidden" checked>
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <span class="font-bold">Satış İlanı</span>
+                                <p class="text-[10px] text-gray-500 mt-1">Bir ürün satmak istiyorum</p>
+                            </div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="type" value="buy" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <span class="font-bold">Alım İlanı</span>
+                                <p class="text-[10px] text-gray-500 mt-1">Bir ürün satın almak istiyorum</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Category Section -->
+                <div class="bg-background-card border border-white/5 p-6 rounded-2xl">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">category</span> Kategori Seçimi
+                    </h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="valorant" class="peer hidden" required>
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Valorant_logo_-_pink_color_version.svg/1200px-Valorant_logo_-_pink_color_version.svg.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">Valorant</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="lol" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/LoL_Icon.svg/1200px-LoL_Icon.svg.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">League of Legends</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="cs2" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Counter-Strike_2_logo.svg/1200px-Counter-Strike_2_logo.svg.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter invert grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">CS2</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="pubg" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://w7.pngwing.com/pngs/380/763/png-transparent-pubg-mobile-logo-thumbnail.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">PUBG Mobile</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="metin2" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Metin2_Logo.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">Metin2</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="category" value="knight" class="peer hidden">
+                            <div
+                                class="border border-white/10 rounded-xl p-4 peer-checked:border-primary peer-checked:bg-primary/10 hover:border-primary/50 transition-all text-center">
+                                <img src="https://upload.wikimedia.org/wikipedia/tr/3/30/Knight_Online_Logo.png"
+                                    class="h-12 w-auto mx-auto mb-2 filter grayscale peer-checked:grayscale-0 transition-all">
+                                <span class="font-bold text-sm">Knight Online</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Listing Details -->
+                <div class="bg-background-card border border-white/5 p-6 rounded-2xl">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">description</span> İlan Detayları
+                    </h2>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">İlan Başlığı</label>
+                            <input type="text" name="title" placeholder="Örn: Radyant Hesap / Tüm Skinler Var" required
+                                class="w-full bg-background-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-1">Fiyat (TL)</label>
+                                <div class="relative">
+                                    <span class="absolute left-4 top-3 text-gray-500">₺</span>
+                                    <input type="number" name="price" placeholder="0.00" min="0" step="0.01" required
+                                        class="w-full bg-background-dark border border-white/10 rounded-lg pl-8 pr-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Fields Container -->
+                            <div id="dynamic-fields-container">
+                                <!-- Example: Rank for Valo, Level for Metin2 -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Açıklama</label>
+                            <textarea name="description" rows="5" placeholder="Detaylı bilgi veriniz..." required
+                                class="w-full bg-background-dark border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary/50 transition-colors"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="bg-background-card border border-white/5 p-6 rounded-2xl">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">images</span> Görseller
+                    </h2>
+                    <div id="dropzone"
+                        class="border-2 border-dashed border-white/10 rounded-xl p-8 text-center hover:border-primary/50 transition-colors cursor-pointer relative">
+                        <input type="file" id="file-input" multiple accept="image/*"
+                            class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                        <div class="space-y-2 pointer-events-none">
+                            <span class="material-icons text-4xl text-gray-500">cloud_upload</span>
+                            <p class="text-gray-400 font-medium">Görselleri sürükleyip bırakın veya seçin</p>
+                            <p class="text-xs text-gray-500">PNG, JPG, GIF (Max 5MB)</p>
+                        </div>
+                    </div>
+                    <div id="preview-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 mt-6">
+                        <!-- Previews will go here -->
+                    </div>
+                </div>
+
+                <!-- Doping Options -->
+                <div class="bg-background-card border border-white/5 p-6 rounded-2xl">
+                    <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+                        <span class="material-icons text-primary">rocket_launch</span> İlanı Öne Çıkar (Doping)
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label
+                            class="border border-white/10 rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-white/5 transition-colors">
+                            <input type="checkbox" name="doping" value="vitrine"
+                                class="mt-1 bg-background-dark border-white/20 rounded text-primary focus:ring-primary">
+                            <div>
+                                <h4 class="font-bold text-white">Anasayfa Vitrini</h4>
+                                <p class="text-xs text-gray-400">İlanınız anasayfada en üstte görünsün.</p>
+                                <span class="text-primary font-bold text-sm mt-1 block">+50 TL / Hafta</span>
+                            </div>
+                        </label>
+                        <label
+                            class="border border-white/10 rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-white/5 transition-colors">
+                            <input type="checkbox" name="doping" value="bold"
+                                class="mt-1 bg-background-dark border-white/20 rounded text-primary focus:ring-primary">
+                            <div>
+                                <h4 class="font-bold text-white">Kalın Başlık</h4>
+                                <p class="text-xs text-gray-400">İlan başlığınız koyu renk ve dikkat çekici olsun.</p>
+                                <span class="text-primary font-bold text-sm mt-1 block">+15 TL</span>
+                            </div>
+                        </label>
+                        <label
+                            class="border border-white/10 rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-white/5 transition-colors">
+                            <input type="checkbox" name="doping" value="border"
+                                class="mt-1 bg-background-dark border-white/20 rounded text-primary focus:ring-primary">
+                            <div>
+                                <h4 class="font-bold text-white">Renkli Çerçeve</h4>
+                                <p class="text-xs text-gray-400">İlan kartınızda özel renkli çerçeve olsun.</p>
+                                <span class="text-primary font-bold text-sm mt-1 block">+25 TL</span>
+                            </div>
+                        </label>
+                        <label
+                            class="border border-white/10 rounded-xl p-4 flex items-start gap-4 cursor-pointer hover:bg-white/5 transition-colors">
+                            <input type="checkbox" name="doping" value="urgent"
+                                class="mt-1 bg-background-dark border-white/20 rounded text-primary focus:ring-primary">
+                            <div>
+                                <h4 class="font-bold text-white">Acil İlanı</h4>
+                                <p class="text-xs text-gray-400">İlanınızda "ACİL" etiketi yer alsın.</p>
+                                <span class="text-primary font-bold text-sm mt-1 block">+10 TL</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-4 pt-4">
+                    <a href="index.html"
+                        class="px-6 py-3 rounded-lg font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">İptal</a>
+                    <button type="submit"
+                        class="px-8 py-3 bg-primary hover:bg-primary-hover text-black font-bold rounded-lg shadow-lg shadow-primary/20 transition-all transform hover:scale-105">
+                        İlanı Yayınla
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- Support & Footer (Same as Index) -->
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+    </div>
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50">
+        <span class="material-icons text-3xl">support_agent</span>
+    </button>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/listing.js"></script>
+</body>
+
+</html>

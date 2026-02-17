@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İlan Detay - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="text-white hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Managed by main.js -->
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-400 hover:text-primary">Ana Sayfa</a>
+        <a href="oyunlar.html" class="block text-gray-400 hover:text-primary">Oyunlar</a>
+        <a href="ilan-pazari.html" class="block text-white hover:text-primary">İlan Pazarı</a>
+        <a href="epin.html" class="block text-gray-400 hover:text-primary">E-Pin</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow container-custom py-8" id="listing-detail-main">
+
+        <!-- Loading State -->
+        <div id="detail-loading" class="text-center text-gray-400 py-20">
+            <span class="material-icons text-5xl animate-spin mb-4">sync</span>
+            <p>İlan yükleniyor...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="detail-error" class="text-center text-red-400 py-20 hidden">
+            <span class="material-icons text-5xl mb-4">error_outline</span>
+            <p id="detail-error-msg">İlan bulunamadı.</p>
+            <a href="ilan-pazari.html" class="inline-block mt-4 text-primary hover:underline">← İlan Pazarına Dön</a>
+        </div>
+
+        <!-- Dynamic Content (hidden until loaded) -->
+        <div id="detail-content" class="hidden">
+            <!-- Breadcrumbs -->
+            <nav class="flex text-sm text-gray-500 mb-8 overflow-x-auto whitespace-nowrap">
+                <ol class="flex items-center space-x-2">
+                    <li><a href="index.html" class="hover:text-primary transition-colors">Anasayfa</a></li>
+                    <li class="flex items-center"><span class="material-icons text-xs mx-1">chevron_right</span></li>
+                    <li><a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a></li>
+                    <li class="flex items-center"><span class="material-icons text-xs mx-1">chevron_right</span></li>
+                    <li id="bc-category"></li>
+                    <li class="flex items-center"><span class="material-icons text-xs mx-1">chevron_right</span></li>
+                    <li id="bc-title" class="text-white truncate"></li>
+                </ol>
+            </nav>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+
+                <!-- Left Column: Gallery & Details -->
+                <div class="lg:col-span-2 space-y-8">
+
+                    <!-- Gallery -->
+                    <div class="bg-background-card rounded-xl overflow-hidden border border-white/5 p-4">
+                        <div class="relative aspect-video w-full rounded-lg overflow-hidden bg-black mb-4">
+                            <img id="main-image" src="" class="w-full h-full object-cover" alt="Main Image">
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="bg-background-card rounded-xl border border-white/5 overflow-hidden">
+                        <div class="flex border-b border-white/5">
+                            <button
+                                class="px-6 py-4 text-sm font-bold text-primary border-b-2 border-primary bg-white/5">
+                                Açıklama
+                            </button>
+                            <button
+                                class="px-6 py-4 text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors">
+                                Özellikler
+                            </button>
+                        </div>
+
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-4 text-white">İlan Açıklaması</h3>
+                            <div id="listing-description"
+                                class="prose prose-invert prose-sm max-w-none text-gray-400 whitespace-pre-line"></div>
+
+                            <!-- Dynamic Specs Grid -->
+                            <div id="specs-grid"
+                                class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/10 hidden">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: Sticky Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-24 space-y-6">
+
+                        <!-- Buy Card -->
+                        <div class="bg-background-card rounded-xl border border-white/10 p-6 shadow-xl shadow-black/20">
+                            <div class="flex justify-between items-start mb-4">
+                                <h1 id="listing-title" class="text-xl font-bold leading-tight flex-1 mr-4"></h1>
+                                <button id="fav-btn" class="text-gray-500 hover:text-red-500 transition-colors">
+                                    <span class="material-icons">favorite_border</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-end gap-3 mb-6">
+                                <div id="listing-price" class="text-3xl font-display font-bold text-primary"></div>
+                            </div>
+
+                            <div class="bg-green-500/10 border border-green-500/20 rounded-lg p-3 mb-6 flex gap-3">
+                                <span class="material-icons text-green-500">flash_on</span>
+                                <div>
+                                    <div class="text-sm font-bold text-green-400">Anında Teslimat</div>
+                                    <div class="text-xs text-gray-400">Satın aldığınız anda bilgiler panelinize düşer.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <button id="buy-now-btn"
+                                    class="w-full bg-primary hover:bg-primary-hover text-black font-bold py-3 rounded-lg flex items-center justify-center gap-2 transition-all transform hover:scale-[1.02] shadow-lg shadow-primary/20">
+                                    <span class="material-icons">shopping_bag</span>
+                                    Hemen Al
+                                </button>
+                                <button id="add-to-cart-btn"
+                                    class="w-full bg-transparent border border-white/20 hover:border-white text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+                                    <span class="material-icons">add_shopping_cart</span>
+                                    Sepete Ekle
+                                </button>
+                            </div>
+
+                            <div
+                                class="flex items-center justify-center gap-6 mt-6 pt-6 border-t border-white/10 text-xs text-gray-400">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons text-green-500 text-sm">verified_user</span> Güvenli
+                                    Ödeme
+                                </div>
+                                <div class="flex items-center gap-1">
+                                    <span class="material-icons text-gray-400 text-sm">support_agent</span> 7/24 Destek
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Seller Card -->
+                        <div class="bg-background-card rounded-xl border border-white/10 p-5">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="relative">
+                                    <div
+                                        class="w-14 h-14 rounded-full bg-gray-700 overflow-hidden border-2 border-primary/30">
+                                        <img id="seller-avatar"
+                                            src="https://ui-avatars.com/api/?name=S&background=random"
+                                            class="w-full h-full object-cover" alt="Seller">
+                                    </div>
+                                    <div
+                                        class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 rounded-full border-2 border-background-card">
+                                    </div>
+                                </div>
+                                <div>
+                                    <h3 id="seller-name" class="font-bold text-white">Satıcı</h3>
+                                    <div class="text-xs text-gray-500" id="seller-date"></div>
+                                </div>
+                            </div>
+
+                            <a href="#" id="seller-profile-link"
+                                class="block w-full bg-white/5 hover:bg-white/10 py-3 rounded-lg text-sm font-medium transition-colors text-center">
+                                Satıcı Profilini Gör
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-background-card pt-12 pb-6 border-t border-white/5 mt-12">
+        <div class="container-custom">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">© 2026 GameVatani.com</p>
+                <div class="flex gap-4 opacity-50">
+                    <i class="fab fa-cc-visa text-2xl"></i>
+                    <i class="fab fa-cc-mastercard text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Support Toggle -->
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50">
+        <span class="material-icons text-3xl">support_agent</span>
+    </button>
+
+    <!-- Support Widget -->
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+        <div class="bg-primary p-4 flex items-center justify-between">
+            <h4 class="font-bold text-black">Canlı Destek</h4>
+            <button id="close-support" class="text-black/70 hover:text-black"><span
+                    class="material-icons">close</span></button>
+        </div>
+        <div class="p-4 h-64 bg-background-dark/50 flex items-center justify-center text-gray-500 text-sm">
+            Destek ekibi ile görüşmek için mesaj yazın.
+        </div>
+        <div class="p-3 bg-background-card border-t border-white/5">
+            <input type="text" placeholder="Mesajınız..."
+                class="w-full bg-background-dark border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none">
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { auth, db } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { doc, getDoc, setDoc, deleteDoc, collection, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const categoryLabels = {
+            valorant: 'Valorant',
+            lol: 'League of Legends',
+            metin2: 'Metin2',
+            knight: 'Knight Online',
+            csgo: 'CS2',
+            pubg: 'PUBG Mobile',
+            other: 'Diğer'
+        };
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loadingEl = document.getElementById('detail-loading');
+            const errorEl = document.getElementById('detail-error');
+            const contentEl = document.getElementById('detail-content');
+            const errorMsg = document.getElementById('detail-error-msg');
+
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+
+            if (!id) {
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                errorMsg.textContent = 'Geçersiz ilan bağlantısı.';
+                return;
+            }
+
+            try {
+                const docRef = doc(db, "listings", id);
+                const docSnap = await getDoc(docRef);
+
+                if (!docSnap.exists()) {
+                    loadingEl.classList.add('hidden');
+                    errorEl.classList.remove('hidden');
+                    errorMsg.textContent = 'Bu ilan bulunamadı veya kaldırılmış olabilir.';
+                    return;
+                }
+
+                const listing = docSnap.data();
+
+                // --- Populate Data ---
+                document.title = listing.title + ' - GameVatani';
+
+                // Breadcrumbs
+                document.getElementById('bc-category').textContent = categoryLabels[listing.category] || listing.category || '';
+                document.getElementById('bc-title').textContent = listing.title || '';
+
+                // Gallery
+                const mainImg = document.getElementById('main-image');
+                mainImg.src = listing.image || 'https://via.placeholder.com/800x400?text=Görsel+Yok';
+                mainImg.alt = listing.title || 'İlan Görseli';
+
+                // Title & Price
+                document.getElementById('listing-title').textContent = listing.title || '';
+                document.getElementById('listing-price').textContent = '₺ ' + parseFloat(listing.price || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 });
+
+                // Description
+                document.getElementById('listing-description').textContent = listing.description || 'Açıklama eklenmemiş.';
+
+                // Dynamic Specs (details object from form)
+                if (listing.details && Object.keys(listing.details).length > 0) {
+                    const specsGrid = document.getElementById('specs-grid');
+                    specsGrid.classList.remove('hidden');
+
+                    const detailLabels = {
+                        rank: 'Rank', skin_count: 'Skin Sayısı',
+                        league: 'Lig / Küme', champ_count: 'Şampiyon Sayısı',
+                        level: 'Level', server: 'Sunucu', faction: 'Irk'
+                    };
+
+                    Object.entries(listing.details).forEach(([key, value]) => {
+                        if (!value) return;
+                        const card = document.createElement('div');
+                        card.className = 'bg-background-dark p-3 rounded-lg border border-white/5 text-center';
+                        card.innerHTML = `
+                            <span class="text-xs text-gray-500 uppercase tracking-wider block mb-1">${detailLabels[key] || key}</span>
+                            <div class="text-primary font-bold">${value}</div>
+                        `;
+                        specsGrid.appendChild(card);
+                    });
+                }
+
+                // Seller Info
+                if (listing.userId) {
+                    // Set seller profile link
+                    const sellerLink = document.getElementById('seller-profile-link');
+                    if (sellerLink) sellerLink.href = 'satici.html?uid=' + listing.userId;
+
+                    try {
+                        const sellerDoc = await getDoc(doc(db, "users", listing.userId));
+                        if (sellerDoc.exists()) {
+                            const seller = sellerDoc.data();
+                            document.getElementById('seller-name').textContent = seller.username || seller.name || 'Satıcı';
+                            if (seller.avatar) {
+                                document.getElementById('seller-avatar').src = seller.avatar;
+                            } else {
+                                document.getElementById('seller-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(seller.username || 'S')}&background=random`;
+                            }
+                            if (seller.createdAt) {
+                                const date = new Date(seller.createdAt);
+                                document.getElementById('seller-date').textContent = 'Üye: ' + date.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+                            }
+                        }
+                    } catch (e) {
+                        console.warn("Seller info load failed:", e);
+                    }
+                }
+
+                // Show content
+                loadingEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+
+                // --- Favorite Logic ---
+                const favBtn = document.getElementById('fav-btn');
+                const favIcon = favBtn.querySelector('.material-icons');
+                let isFavorited = false;
+
+                onAuthStateChanged(auth, async (user) => {
+                    if (user) {
+                        const favRef = doc(db, "users", user.uid, "favorites", id);
+                        const favSnap = await getDoc(favRef);
+
+                        if (favSnap.exists()) {
+                            isFavorited = true;
+                            favIcon.textContent = 'favorite';
+                            favBtn.classList.add('text-red-500');
+                            favBtn.classList.remove('text-gray-500');
+                        }
+                    }
+                });
+
+                favBtn.addEventListener('click', async () => {
+                    const user = auth.currentUser;
+                    if (!user) {
+                        alert('İlanı favorilerinize eklemek için giriş yapmalısınız.');
+                        window.location.href = 'giris.html';
+                        return;
+                    }
+
+                    try {
+                        const favRef = doc(db, "users", user.uid, "favorites", id);
+                        if (isFavorited) {
+                            await deleteDoc(favRef);
+                            isFavorited = false;
+                            favIcon.textContent = 'favorite_border';
+                            favBtn.classList.remove('text-red-500');
+                            favBtn.classList.add('text-gray-500');
+                        } else {
+                            await setDoc(favRef, {
+                                title: listing.title,
+                                price: listing.price,
+                                image: listing.image,
+                                addedAt: new Date().toISOString()
+                            });
+                            isFavorited = true;
+                            favIcon.textContent = 'favorite';
+                            favBtn.classList.add('text-red-500');
+                            favBtn.classList.remove('text-gray-500');
+                        }
+                    } catch (e) {
+                        console.error("Favorite toggle error:", e);
+                        alert("İşlem sırasında bir hata oluştu.");
+                    }
+                });
+
+                // --- Cart Logic ---
+                const addToCartBtn = document.getElementById('add-to-cart-btn');
+                const buyNowBtn = document.getElementById('buy-now-btn');
+
+                const cartItemData = {
+                    title: listing.title,
+                    price: listing.price,
+                    image: listing.image || ''
+                };
+
+                addToCartBtn.addEventListener('click', () => {
+                    if (typeof window.addToCart === 'function') {
+                        window.addToCart(id, cartItemData);
+                    }
+                });
+
+                buyNowBtn.addEventListener('click', async () => {
+                    if (typeof window.addToCart === 'function') {
+                        await window.addToCart(id, cartItemData);
+                        window.location.href = 'sepet.html';
+                    }
+                });
+
+            } catch (error) {
+                console.error("Error loading listing:", error);
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                errorMsg.textContent = 'İlan yüklenirken hata: ' + error.message;
+            }
+        });
+    </script>
+</body>
+
+</html>

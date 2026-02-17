@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kategori - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Managed by main.js -->
+            </div>
+            <button id="mobile-menu-btn" class="lg:hidden text-white ml-2"><span
+                    class="material-icons">menu</span></button>
+        </div>
+    </header>
+
+    <main class="flex-grow container-custom py-12">
+        <div id="cat-loading" class="text-center py-20">
+            <span class="material-icons text-5xl animate-spin text-primary mb-4">sync</span>
+            <p>İlanlar yükleniyor...</p>
+        </div>
+
+        <div id="cat-content" class="hidden">
+            <div class="mb-12">
+                <h1 id="cat-title" class="text-4xl font-display font-bold mb-2">Oyun İlanları</h1>
+                <p id="cat-subtitle" class="text-gray-400"></p>
+            </div>
+
+            <div id="cat-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-background-card pt-12 pb-6 border-t border-white/5">
+        <div class="container-custom flex flex-col md:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-500">© 2026 GameVatani.com</p>
+            <div class="flex gap-4 opacity-50">
+                <i class="fab fa-cc-visa text-2xl"></i>
+                <i class="fab fa-cc-mastercard text-2xl"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { db, auth } from './js/firebase-config.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { collection, query, where, getDocs, orderBy, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const gameLabels = {
+            valorant: 'Valorant',
+            league_of_legends: 'League of Legends',
+            cs2: 'Counter-Strike 2',
+            pubg_mobile: 'PUBG Mobile',
+            metin2: 'Metin2',
+            knight_online: 'Knight Online'
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const game = params.get('game');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!game) {
+                window.location.href = 'oyunlar.html';
+                return;
+            }
+
+            document.getElementById('cat-title').textContent = gameLabels[game] || 'Oyun İlanları';
+            document.getElementById('cat-subtitle').textContent = `${gameLabels[game] || 'Bu kategoriye'} ait tüm aktif ilanlar listeleniyor.`;
+
+            let userFavorites = new Set();
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    const favsSnap = await getDocs(collection(db, "users", user.uid, "favorites"));
+                    favsSnap.forEach(doc => userFavorites.add(doc.id));
+                }
+                loadCategoryListings();
+            });
+
+            async function loadCategoryListings() {
+                const container = document.getElementById('cat-grid');
+                try {
+                    const q = query(collection(db, "listings"), where("category", "==", game), orderBy("createdAt", "desc"));
+                    const snap = await getDocs(q);
+
+                    const listings = [];
+                    snap.forEach(d => listings.push({ id: d.id, ...d.data() }));
+
+                    document.getElementById('cat-loading').classList.add('hidden');
+                    document.getElementById('cat-content').classList.remove('hidden');
+
+                    if (listings.length === 0) {
+                        container.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10 text-lg">Bu kategoride henüz ilan bulunmuyor.</div>';
+                        return;
+                    }
+
+                    container.innerHTML = listings.map(item => {
+                        const isFavorited = userFavorites.has(item.id);
+                        return `
+                        <div class="group bg-background-card rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5 relative">
+                            <a href="ilan-detay.html?id=${item.id}" class="block">
+                                <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                                    <img src="${item.image || 'https://via.placeholder.com/300'}"
+                                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                        alt="Listing">
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-bold text-white mb-1 group-hover:text-primary transition-colors truncate">${item.title}</h3>
+                                    <div class="flex items-center justify-between border-t border-white/5 pt-4 mt-2">
+                                        <div class="text-lg font-bold text-primary">₺ ${parseFloat(item.price).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-black transition-colors">
+                                            <span class="material-icons text-sm">shopping_cart</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            <button data-id="${item.id}" data-title="${item.title}" data-price="${item.price}" data-image="${item.image}" 
+                                class="fav-btn-cat absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/70 transition-colors ${isFavorited ? 'text-red-500' : ''}">
+                                <span class="material-icons text-lg">${isFavorited ? 'favorite' : 'favorite_border'}</span>
+                            </button>
+                        </div>
+                        `;
+                    }).join('');
+
+                    setupFavoriteListeners();
+                } catch (e) {
+                    console.error(e);
+                    document.getElementById('cat-loading').innerHTML = '<p class="text-red-500">Yüklenirken bir hata oluştu.</p>';
+                }
+            }
+
+            function setupFavoriteListeners() {
+                document.querySelectorAll('.fav-btn-cat').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        const user = auth.currentUser;
+                        if (!user) {
+                            alert('İlanı favorilerinize eklemek için giriş yapmalısınız.');
+                            window.location.href = 'giris.html';
+                            return;
+                        }
+
+                        const id = btn.dataset.id;
+                        const favRef = doc(db, "users", user.uid, "favorites", id);
+                        const icon = btn.querySelector('.material-icons');
+
+                        try {
+                            if (userFavorites.has(id)) {
+                                await deleteDoc(favRef);
+                                userFavorites.delete(id);
+                                btn.classList.remove('text-red-500');
+                                icon.textContent = 'favorite_border';
+                            } else {
+                                await setDoc(favRef, {
+                                    title: btn.dataset.title,
+                                    price: btn.dataset.price,
+                                    image: btn.dataset.image,
+                                    addedAt: new Date().toISOString()
+                                });
+                                userFavorites.add(id);
+                                btn.classList.add('text-red-500');
+                                icon.textContent = 'favorite';
+                            }
+                        } catch (err) {
+                            console.error(err);
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

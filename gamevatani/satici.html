@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satıcı Profili - GameVatani</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-background-dark text-white min-h-screen flex flex-col font-sans">
+
+    <!-- Navbar -->
+    <header class="border-b border-white/5 bg-background-card/80 backdrop-blur sticky top-0 z-50">
+        <div class="container-custom h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div
+                    class="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors">
+                    <span class="material-icons text-primary">sports_esports</span>
+                </div>
+                <span class="text-2xl font-display font-bold">Game<span class="text-primary">Vatani</span></span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-400">
+                <a href="index.html" class="hover:text-primary transition-colors">Ana Sayfa</a>
+                <a href="oyunlar.html" class="hover:text-primary transition-colors">Oyunlar</a>
+                <a href="ilan-pazari.html" class="hover:text-primary transition-colors">İlan Pazarı</a>
+                <a href="epin.html" class="hover:text-primary transition-colors">E-Pin</a>
+                <a href="blog.html" class="hover:text-primary transition-colors">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-4" id="auth-buttons">
+                <!-- Managed by main.js -->
+            </div>
+
+            <button id="mobile-menu-btn" class="lg:hidden text-white ml-2"><span
+                    class="material-icons">menu</span></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-background-card border-b border-white/5 p-4 space-y-4">
+        <a href="index.html" class="block text-gray-400 hover:text-primary">Ana Sayfa</a>
+        <a href="oyunlar.html" class="block text-gray-400 hover:text-primary">Oyunlar</a>
+        <a href="ilan-pazari.html" class="block text-gray-400 hover:text-primary">İlan Pazarı</a>
+        <a href="epin.html" class="block text-gray-400 hover:text-primary">E-Pin</a>
+        <a href="blog.html" class="block text-gray-400 hover:text-primary">Blog</a>
+    </div>
+
+    <main class="flex-grow container-custom py-12">
+
+        <!-- Loading -->
+        <div id="seller-loading" class="text-center text-gray-400 py-20">
+            <span class="material-icons text-5xl animate-spin mb-4">sync</span>
+            <p>Satıcı profili yükleniyor...</p>
+        </div>
+
+        <!-- Error -->
+        <div id="seller-error" class="text-center text-red-400 py-20 hidden">
+            <span class="material-icons text-5xl mb-4">error_outline</span>
+            <p id="seller-error-msg">Satıcı bulunamadı.</p>
+            <a href="index.html" class="inline-block mt-4 text-primary hover:underline">← Ana Sayfaya Dön</a>
+        </div>
+
+        <!-- Dynamic Content -->
+        <div id="seller-content" class="hidden">
+
+            <!-- Seller Header -->
+            <div class="bg-background-card rounded-2xl border border-white/5 p-8 mb-12 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-primary/10 to-blue-600/10"></div>
+
+                <div class="relative flex flex-col md:flex-row items-end md:items-center gap-8 pt-10">
+                    <div class="relative">
+                        <div class="w-32 h-32 rounded-full bg-gray-700 overflow-hidden border-4 border-background-card">
+                            <img id="s-avatar" src="https://ui-avatars.com/api/?name=S&background=random"
+                                class="w-full h-full object-cover" alt="Seller">
+                        </div>
+                        <div
+                            class="absolute bottom-2 right-2 w-6 h-6 bg-green-500 rounded-full border-4 border-background-card">
+                        </div>
+                    </div>
+
+                    <div class="flex-grow pb-2">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h1 id="s-name" class="text-3xl font-bold text-white">Satıcı</h1>
+                        </div>
+                        <p id="s-bio" class="text-gray-400 mb-4"></p>
+
+                        <div class="flex flex-wrap gap-4 text-sm">
+                            <div
+                                class="flex items-center gap-1 bg-background-dark px-3 py-1 rounded border border-white/5">
+                                <span class="material-icons text-primary text-sm">sell</span>
+                                <span id="s-listing-count" class="text-white font-bold">0</span>
+                                <span class="text-gray-500">Aktif İlan</span>
+                            </div>
+                            <div
+                                class="flex items-center gap-1 bg-background-dark px-3 py-1 rounded border border-white/5">
+                                <span class="material-icons text-sm text-gray-500">calendar_month</span>
+                                <span class="text-gray-500">Üyelik:</span>
+                                <span id="s-member-date" class="text-white">Bilinmiyor</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Listings -->
+            <h2 class="text-2xl font-bold mb-6 border-l-4 border-primary pl-4">Satıcının İlanları</h2>
+
+            <div id="s-listings" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="col-span-full text-center text-gray-400 py-10">İlanlar yükleniyor...</div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-background-card pt-12 pb-6 border-t border-white/5 mt-12">
+        <div class="container-custom">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-gray-500">© 2026 GameVatani.com</p>
+                <div class="flex gap-4 opacity-50">
+                    <i class="fab fa-cc-visa text-2xl"></i>
+                    <i class="fab fa-cc-mastercard text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="support-toggle"
+        class="fixed bottom-6 right-6 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-transform z-50">
+        <span class="material-icons text-3xl">support_agent</span>
+    </button>
+
+    <div id="support-widget"
+        class="fixed bottom-24 right-6 w-80 md:w-96 bg-background-card border border-white/10 rounded-2xl shadow-2xl z-50 hidden overflow-hidden flex flex-col">
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module">
+        import { db } from './js/firebase-config.js';
+        import { doc, getDoc, collection, query, where, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const loadingEl = document.getElementById('seller-loading');
+            const errorEl = document.getElementById('seller-error');
+            const contentEl = document.getElementById('seller-content');
+            const errorMsg = document.getElementById('seller-error-msg');
+
+            const params = new URLSearchParams(window.location.search);
+            const uid = params.get('uid');
+
+            if (!uid) {
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                errorMsg.textContent = 'Geçersiz satıcı bağlantısı.';
+                return;
+            }
+
+            try {
+                // Load seller info
+                const userDoc = await getDoc(doc(db, "users", uid));
+                if (!userDoc.exists()) {
+                    loadingEl.classList.add('hidden');
+                    errorEl.classList.remove('hidden');
+                    errorMsg.textContent = 'Satıcı bulunamadı.';
+                    return;
+                }
+
+                const seller = userDoc.data();
+                document.title = (seller.username || seller.name || 'Satıcı') + ' - GameVatani';
+
+                document.getElementById('s-name').textContent = seller.username || seller.name || 'Satıcı';
+                document.getElementById('s-bio').textContent = seller.bio || 'Bu satıcı henüz bir açıklama eklememiş.';
+
+                if (seller.avatar) {
+                    document.getElementById('s-avatar').src = seller.avatar;
+                } else {
+                    document.getElementById('s-avatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(seller.username || 'S')}&background=random&size=256`;
+                }
+
+                if (seller.createdAt) {
+                    const date = new Date(seller.createdAt);
+                    document.getElementById('s-member-date').textContent = date.toLocaleDateString('tr-TR', { month: 'long', year: 'numeric' });
+                }
+
+                // Load seller's listings
+                const q = query(collection(db, "listings"), where("userId", "==", uid), orderBy("createdAt", "desc"));
+                const snap = await getDocs(q);
+
+                const listingsContainer = document.getElementById('s-listings');
+                const listings = [];
+                snap.forEach(d => listings.push({ id: d.id, ...d.data() }));
+
+                document.getElementById('s-listing-count').textContent = listings.length;
+
+                if (listings.length === 0) {
+                    listingsContainer.innerHTML = '<div class="col-span-full text-center text-gray-400 py-10">Bu satıcının henüz ilanı yok.</div>';
+                } else {
+                    listingsContainer.innerHTML = listings.map(item => `
+                        <a href="ilan-detay.html?id=${item.id}"
+                            class="group bg-background-card rounded-xl overflow-hidden border border-white/5 hover:border-primary/50 transition-all hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5">
+                            <div class="aspect-video bg-gray-800 relative overflow-hidden">
+                                <img src="${item.image || 'https://via.placeholder.com/300'}"
+                                    class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                    alt="${item.title}">
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-white mb-1 group-hover:text-primary transition-colors truncate">${item.title}</h3>
+                                <div class="flex items-center justify-between border-t border-white/5 pt-4 mt-2">
+                                    <div class="text-lg font-bold text-primary">₺ ${parseFloat(item.price || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 })}</div>
+                                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-black transition-colors">
+                                        <span class="material-icons text-sm">shopping_cart</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    `).join('');
+                }
+
+                loadingEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Error loading seller:", error);
+                loadingEl.classList.add('hidden');
+                errorEl.classList.remove('hidden');
+                errorMsg.textContent = 'Satıcı bilgileri yüklenirken hata: ' + error.message;
+            }
+        });
+    </script>
+</body>
+
+</html>
